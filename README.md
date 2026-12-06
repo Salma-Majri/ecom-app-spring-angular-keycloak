@@ -1,8 +1,18 @@
 # Activité Pratique N°5 – Sécurité des systèmes distribués : OAuth2, OIDC, Keycloak
 
-**Module :** Systèmes Distribués et DevOps 2026 –SDIA2
+![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-6DB33F?logo=springboot&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring%20Security-OAuth2-6DB33F?logo=springsecurity&logoColor=white)
+![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-OpenFeign-6DB33F?logo=spring&logoColor=white)
+![Keycloak](https://img.shields.io/badge/Keycloak-19-4D4D4D?logo=keycloak&logoColor=white)
+![OAuth2](https://img.shields.io/badge/OAuth2-OIDC-EB5424?logo=openid&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Bearer-000000?logo=jsonwebtokens&logoColor=white)
+![H2](https://img.shields.io/badge/H2-Database-1021FF)
+![Postman](https://img.shields.io/badge/Postman-API%20tests-FF6C37?logo=postman&logoColor=white)
+
+**Module :** Systèmes Distribués et DevOps 2026 – GLSID3 / IIBDCC3 / SDIA2
 **Enseignant :** Mohamed YOUSSFI
-**Auteur :** Majri Salma
+**Auteur :** Salma Majri
 
 ## Partie 1 : Keycloak et tests avec Postman
 
@@ -125,4 +135,46 @@ La réponse (`200 OK`) fournit un nouvel Access Token et un nouveau Refresh Toke
 La réponse (`200 OK`) contient un Access Token pour le compte de service du client (pas de refresh token : `refresh_expires_in: 0`).
 
 ![Authentification avec Client ID et Client Secret](screenshots/6.png)
+
+#### 9.5 Changer les paramètres des tokens
+
+Dans la console Keycloak :
+
+- **Realm settings > Tokens** : `Access Token Lifespan`, `SSO Session Idle` / `SSO Session Max` (durée du Refresh Token), etc.
+- **Clients > app-test > Advanced > Advanced settings** : `Access Token Lifespan` propre au client.
+
+Après modification, refaire l'authentification et vérifier la nouvelle valeur de `expires_in` / `refresh_expires_in`.
+
+## Partie 2 : Sécurisation des micro-services (Resource Servers)
+
+### `inventory-service` (Port `8087`)
+
+- Implémentation du service ressource pour gérer les produits.
+- Configuration de la sécurité OAuth2 Resource Server (`spring-boot-starter-oauth2-resource-server`).
+- Implémentation du composant `JwtAuthConverter` pour mapper les rôles Keycloak en autorités Spring Security (`ROLE_USER`).
+- Sécurisation des endpoints avec `@PreAuthorize("hasRole('USER')")` et tests de validation via Postman (`401`, `403`, `200`).
+
+**Test avec un token valide : `200 OK`** (`GET http://localhost:8087/api/products` avec un Bearer Token)
+
+![inventory-service : 200 OK](screenshots/7.png)
+
+**Test avec un token invalide : `401 Unauthorized`**
+
+![inventory-service : 401 Unauthorized](screenshots/8.png)
+
+### `order-service` (Port `8088`)
+
+- Création des entités JPA (`Order`, `ProductItem`) et de l'énumération `OrderStatus`.
+- Création du repository (`OrderRepository`) pour la gestion des commandes en base H2.
+- Implémentation du client Spring Cloud OpenFeign (`InventoryRestClient`) pour permettre à l'`order-service` d'aller chercher les informations des produits depuis l'`inventory-service`.
+- Configuration d'un `RequestInterceptor` (via `SecurityContextHolder` et `JwtAuthenticationToken`) pour propager automatiquement le jeton JWT de l'utilisateur connecté lors des appels sortants OpenFeign.
+- Création du contrôleur REST (`OrderRestController`) et validation complète de la communication inter-services dans Postman avec un statut `200 OK`.
+
+**Test : `GET http://localhost:8088/api/orders/CMD01` → `200 OK`**
+
+![order-service : 200 OK](screenshots/9.png)
+
+**Test avec un token invalide ou expiré : `401 Unauthorized`** (`GET http://localhost:8088/api/orders/CMD01`)
+
+![order-service : 401 Unauthorized](screenshots/10.png)
 
