@@ -178,3 +178,24 @@ Après modification, refaire l'authentification et vérifier la nouvelle valeur 
 
 ![order-service : 401 Unauthorized](screenshots/10.png)
 
+## Partie 3 : Application front Angular sécurisée avec Keycloak
+
+Une application Angular (`angular-front-app`, port `4200`) consomme les deux micro-services en s'authentifiant auprès de Keycloak avec le client public `front-client` du realm `sdia-realme`.
+
+- Intégration de `keycloak-angular` (`provideKeycloak`) avec `onLoad: 'login-required'` : l'utilisateur est redirigé vers Keycloak s'il n'est pas connecté.
+- Ajout automatique du jeton `Bearer` aux requêtes vers `inventory-service` (`8087`) et `order-service` (`8088`) via `includeBearerTokenInterceptor`.
+- Affichage du nom de l'utilisateur connecté (`user1`) dans la barre de navigation, avec un menu de déconnexion.
+- Pages **Produits** (catalogue de l'`inventory-service`) et **Commandes** (historique de l'`order-service`).
+- Configuration du client `front-client` dans Keycloak : client public (Client authentication désactivé), Standard flow activé, `Valid redirect URIs` et `Web origins` pointant vers `http://localhost:4200`.
+
+### Page de connexion Keycloak
+
+![Connexion Keycloak](screenshots/11.png)
+
+### Catalogue des produits (`inventory-service`)
+
+![Catalogue des produits](screenshots/12.png)
+
+### Historique des commandes et déconnexion (`order-service`)
+
+![Historique des commandes](screenshots/13.png)
