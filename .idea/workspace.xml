@@ -5,13 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="132984da-9ef0-4160-ad0f-8347eb87edbe" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/angular-front-app/src/app/components/products/products.component.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/angular-front-app/src/app/models/Produit.model.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/angular-front-app/src/app/services/product.service.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/img.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-front-app/src/app/components/orders/orders.component.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-front-app/src/app/models/order.model.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-front-app/src/app/services/order.service.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/13.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-front-app/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-front-app/src/app/app.routes.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/angular-front-app/src/app/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-front-app/src/app/app.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/angular-front-app/src/main.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-front-app/src/main.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/order-service/src/main/java/ma/enset/orderservice/OrderServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/order-service/src/main/java/ma/enset/orderservice/OrderServiceApplication.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

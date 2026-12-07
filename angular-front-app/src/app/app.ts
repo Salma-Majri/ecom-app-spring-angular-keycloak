@@ -1,21 +1,27 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ProductsComponent } from './components/products/products.component';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, ProductsComponent],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
   template: `
     <div class="app-layout">
       <header class="navbar">
         <div class="nav-content">
-          <span class="brand">E-Commerce Store</span>
+          <div class="nav-left">
+            <span class="brand">E-Commerce Store</span>
+            <nav class="nav-links">
+              <a routerLink="/products" routerLinkActive="active">Produits</a>
+              <a routerLink="/orders" routerLinkActive="active">Commandes</a>
+            </nav>
+          </div>
           <span class="user-status">Connecté</span>
         </div>
       </header>
       <main>
-        <app-products />
+        <router-outlet />
       </main>
     </div>
   `,
@@ -41,10 +47,36 @@ import { ProductsComponent } from './components/products/products.component';
       align-items: center;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
     .brand {
       font-size: 1.2rem;
       font-weight: 600;
       letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+    }
+    .nav-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover {
+      color: #ffffff;
+      background-color: #1e293b;
+    }
+    .nav-links a.active {
+      color: #ffffff;
+      background-color: #334155;
     }
     .user-status {
       font-size: 0.85rem;
