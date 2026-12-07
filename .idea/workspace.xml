@@ -5,10 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="132984da-9ef0-4160-ad0f-8347eb87edbe" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/angular-front-app/src/app/components/products/products.component.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-front-app/src/app/models/Produit.model.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-front-app/src/app/services/product.service.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/img.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/angular-front-app/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-front-app/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/angular-front-app/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-front-app/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/angular-front-app/src/app/app.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-front-app/src/app/app.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-front-app/src/app/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-front-app/src/app/app.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/angular-front-app/src/main.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-front-app/src/main.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -57,6 +59,12 @@
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;
   }
 }</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Lenovo\IdeaProjects\ecom-app-spring-angular-keycloak\angular-front-app\src\app\components\products" />
+      <recent name="C:\Users\Lenovo\IdeaProjects\ecom-app-spring-angular-keycloak\angular-front-app\src\app" />
+    </key>
+  </component>
   <component name="RunManager" selected="Spring Boot.OrderServiceApplication">
     <configuration name="InventoryServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
